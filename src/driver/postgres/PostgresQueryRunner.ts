@@ -1415,9 +1415,6 @@ export class PostgresQueryRunner
                 !oldColumn.isArray
             ) {
                 // Safe to use ALTER COLUMN for length changes
-                upQueries.push(
-                    new Query(
-                        `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
                 // Update clonedTable to reflect the new column type/length
                 const tableColumn = clonedTable.columns.find(
                     (column) => column.name === oldColumn.name,
@@ -1429,15 +1426,18 @@ export class PostgresQueryRunner
                     tableColumn.precision = newColumn.precision
                     tableColumn.scale = newColumn.scale
                 }
+
+                upQueries.push(
+                    new Query(
                         `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
-                            newColumn.name
+                            oldColumn.name
                         }" TYPE ${this.driver.createFullType(newColumn)}`,
                     ),
                 )
                 downQueries.push(
                     new Query(
                         `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
-                            newColumn.name
+                            oldColumn.name
                         }" TYPE ${this.driver.createFullType(oldColumn)}`,
                     ),
                 )
@@ -1446,9 +1446,6 @@ export class PostgresQueryRunner
                 this.isTypeAlterable(oldColumn.type, newColumn.type)
             ) {
                 // Safe to use ALTER COLUMN for type changes
-                upQueries.push(
-                    new Query(
-                        `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
                 // Update clonedTable to reflect the new column type
                 const tableColumn = clonedTable.columns.find(
                     (column) => column.name === oldColumn.name,
@@ -1460,15 +1457,18 @@ export class PostgresQueryRunner
                     tableColumn.precision = newColumn.precision
                     tableColumn.scale = newColumn.scale
                 }
+
+                upQueries.push(
+                    new Query(
                         `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
-                            newColumn.name
+                            oldColumn.name
                         }" TYPE ${this.driver.createFullType(newColumn)}`,
                     ),
                 )
                 downQueries.push(
                     new Query(
                         `ALTER TABLE ${this.escapePath(table)} ALTER COLUMN "${
-                            newColumn.name
+                            oldColumn.name
                         }" TYPE ${this.driver.createFullType(oldColumn)}`,
                     ),
                 )
